@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wilgie Tarverns Guest House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#f8f6f1;
+color:#111;
+line-height:1.6;
+overflow-x:hidden;
+}
+
+:root{
+--gold:#c89b3c;
+--dark:#111111;
+--soft:#ffffff;
+--muted:#777;
+--red:#9f1f1f;
+--shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+
+.container{
+width:min(1180px,92%);
+margin:auto;
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:999;
+background:rgba(17,17,17,.88);
+backdrop-filter:blur(10px);
+}
+
+.nav-wrap{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:1.6rem;
+color:#fff;
+letter-spacing:.5px;
+}
+
+.logo span{
+color:var(--gold);
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.nav-links a{
+color:#eee;
+font-size:.95rem;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:var(--gold);
+}
+
+.call-btn{
+background:var(--gold);
+color:#111;
+padding:12px 18px;
+border-radius:40px;
+font-weight:700;
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.58)),
+url('7423A8DA-A465-4AA5-B5CB-588902EA8BBD.jpeg') center/cover no-repeat;
+display:flex;
+align-items:center;
+padding-top:90px;
+}
+
+.hero-content{
+max-width:700px;
+color:#fff;
+}
+
+.tag{
+display:inline-block;
+padding:8px 16px;
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.15);
+border-radius:40px;
+font-size:.8rem;
+margin-bottom:20px;
+letter-spacing:1px;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(3rem,7vw,5.6rem);
+line-height:1.05;
+margin-bottom:20px;
+}
+
+.hero h1 span{
+color:var(--gold);
+}
+
+.hero p{
+font-size:1.05rem;
+color:#ddd;
+max-width:560px;
+margin-bottom:34px;
+}
+
+.hero-buttons{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 28px;
+border-radius:40px;
+font-weight:700;
+display:inline-block;
+transition:.3s;
+}
+
+.btn-gold{
+background:var(--gold);
+color:#111;
+}
+
+.btn-outline{
+border:1px solid rgba(255,255,255,.35);
+color:#fff;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+/* SECTION */
+section{
+padding:90px 0;
+}
+
+.section-head{
+text-align:center;
+max-width:700px;
+margin:0 auto 55px;
+}
+
+.section-head h2{
+font-family:'Playfair Display',serif;
+font-size:2.6rem;
+margin-bottom:14px;
+}
+
+.section-head p{
+color:var(--muted);
+}
+
+/* FEATURES */
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:24px;
+}
+
+.card{
+background:#fff;
+padding:28px;
+border-radius:18px;
+box-shadow:var(--shadow);
+}
+
+.card h3{
+margin:14px 0 10px;
+font-size:1.1rem;
+}
+
+.card p{
+font-size:.95rem;
+color:var(--muted);
+}
+
+/* ROOMS */
+.rooms{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:28px;
+}
+
+.room{
+background:#fff;
+border-radius:18px;
+overflow:hidden;
+box-shadow:var(--shadow);
+}
+
+.room img{
+height:260px;
+width:100%;
+object-fit:cover;
+}
+
+.room-body{
+padding:26px;
+}
+
+.room-body h3{
+font-size:1.4rem;
+margin-bottom:10px;
+}
+
+.price{
+font-weight:800;
+color:var(--red);
+margin:14px 0;
+font-size:1.1rem;
+}
+
+/* ABOUT */
+.about-grid{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:40px;
+align-items:center;
+}
+
+.about-grid img{
+border-radius:20px;
+box-shadow:var(--shadow);
+height:100%;
+object-fit:cover;
+}
+
+.about-list{
+margin-top:18px;
+display:grid;
+gap:12px;
+}
+
+.about-list div{
+padding:12px 16px;
+background:#fff;
+border-radius:12px;
+box-shadow:var(--shadow);
+}
+
+/* CONTACT */
+.contact-box{
+background:linear-gradient(135deg,#111,#2a2a2a);
+padding:50px;
+border-radius:24px;
+color:#fff;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.contact-box h3{
+font-size:1.5rem;
+margin-bottom:14px;
+}
+
+.contact-box p{
+color:#ddd;
+margin-bottom:10px;
+}
+
+/* FOOTER */
+footer{
+background:#111;
+color:#aaa;
+padding:26px 0;
+text-align:center;
+font-size:.95rem;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+.about-grid{
+grid-template-columns:1fr;
+}
+.nav-links{
+display:none;
+}
+}
+
+@media(max-width:600px){
+.hero-buttons{
+flex-direction:column;
+align-items:flex-start;
+}
+.contact-box{
+padding:30px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-wrap">
+<div class="logo">Wilgie <span>Tarverns</span></div>
+
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#rooms">Rooms</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<a href="tel:0546613338" class="call-btn">Book Now</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="tag">TECHIMAN · BAMIRI</div>
+<h1>Luxury Comfort at <span>Wilgie Tarverns</span> Guest House</h1>
+<p>
+Experience clean rooms, premium comfort, modern amenities, and warm hospitality.
+Perfect for business stays, couples, and peaceful getaways.
+</p>
+
+<div class="hero-buttons">
+<a href="#rooms" class="btn btn-gold">View Rooms</a>
+<a href="#contact" class="btn btn-outline">Contact Us</a>
+</div>
+</div>
+</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<div class="about-grid">
+<div>
+<div class="section-head" style="text-align:left;margin:0 0 25px 0;">
+<h2>Elegant Stay Experience</h2>
+<p>
+Wilgie Tarverns Guest House offers refined accommodation with comfort,
+security, and modern design in a peaceful environment.
+</p>
+</div>
+
+<div class="about-list">
+<div>✔ Kings & Queens Size Beds</div>
+<div>✔ Air Condition & Water Heater</div>
+<div>✔ Free WiFi In All Rooms</div>
+<div>✔ 24/7 CCTV Security</div>
+<div>✔ Standby Generator</div>
+<div>✔ Netflix Entertainment</div>
+</div>
+</div>
+
+<img src="D0F387A1-ACB8-4BA1-8AC8-DFE155B06DF6.jpeg" alt="Guest Room">
+</div>
+</div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" style="background:#fff;">
+<div class="container">
+
+<div class="section-head">
+<h2>Rooms & Suites</h2>
+<p>Relax in modern, spacious rooms designed for rest and privacy.</p>
+</div>
+
+<div class="rooms">
+
+<div class="room">
+<img src="D0F387A1-ACB8-4BA1-8AC8-DFE155B06DF6.jpeg" alt="">
+<div class="room-body">
+<h3>Executive Room</h3>
+<p>Stylish private room with premium bedding, AC and smart comfort.</p>
+<div class="price">Affordable Luxury Rates</div>
+<a href="#contact" class="btn btn-gold">Reserve Now</a>
+</div>
+</div>
+
+<div class="room">
+<img src="7423A8DA-A465-4AA5-B5CB-588902EA8BBD.jpeg" alt="">
+<div class="room-body">
+<h3>Premium Lounge Suite</h3>
+<p>Spacious interior with modern lounge feel for relaxing stays.</p>
+<div class="price">Ideal for Couples & VIP Guests</div>
+<a href="#contact" class="btn btn-gold">Reserve Now</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+
+<div class="section-head">
+<h2>Our Services</h2>
+<p>Everything you need for a comfortable stay.</p>
+</div>
+
+<div class="features">
+
+<div class="card">
+<h3>Free WiFi</h3>
+<p>Fast internet access available in every room.</p>
+</div>
+
+<div class="card">
+<h3>24/7 Security</h3>
+<p>CCTV surveillance for your peace of mind.</p>
+</div>
+
+<div class="card">
+<h3>Standby Generator</h3>
+<p>Reliable backup power always available.</p>
+</div>
+
+<div class="card">
+<h3>Netflix</h3>
+<p>Entertainment included for a relaxing night.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+<div class="contact-box">
+
+<div>
+<h3>Book Your Stay Today</h3>
+<p>Enjoy premium comfort at Wilgie Tarverns Guest House.</p>
+<p>GPS Address: TT-0247-6703</p>
+<p>Techiman - Bamiri</p>
+</div>
+
+<div>
+<h3>Contact</h3>
+<p>📞 0546613338</p>
+<p>📞 0209609348</p>
+<p>Available Daily</p>
+<a href="tel:0546613338" class="btn btn-gold" style="margin-top:12px;">Call Now</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+© 2026 Wilgie Tarverns Guest House · Designed for Excellence
+</div>
+</footer>
+
+</body>
+</html>
